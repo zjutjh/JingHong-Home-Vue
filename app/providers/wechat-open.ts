@@ -1,6 +1,7 @@
 import { defineProvider } from "@nuxt/image/runtime";
 
 export default defineProvider({
+  supportsAlias: true,
   getImage(src) {
     try {
       if (!src || typeof src !== "string") {

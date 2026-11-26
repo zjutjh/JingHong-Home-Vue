@@ -54,15 +54,8 @@ export default defineNuxtConfig({
 
   image: {
     domains: [new URL(cubeBaseURL).hostname, "open.weixin.qq.com", "open-api.cli.im"],
-    provider: "cubeImage",
+    alias: { "/": cubeBaseURL },
     providers: {
-      cubeImage: {
-        name: "cubeImage",
-        provider: "~/providers/cube-image",
-        options: {
-          baseURL: cubeBaseURL
-        }
-      },
       wechatOpen: {
         name: "wechatOpen",
         provider: "~/providers/wechat-open"
