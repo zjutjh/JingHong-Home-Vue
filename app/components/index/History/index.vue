@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { historyEvents } from "~~/constants/index";
 
+const img = useImage();
 const eventNow = ref<number>(0);
 type HistoryEvent = NonNullable<(typeof historyEvents)[number]>;
 const currentEvent = computed(() => historyEvents[eventNow.value] as HistoryEvent);
@@ -30,7 +31,7 @@ const currentEvent = computed(() => historyEvents[eventNow.value] as HistoryEven
         class="item"
         :class="{ select: eventNow == index }"
         :style="{
-          'background-image': `url(${useRuntimeConfig().public.cubeBaseURL}${item.img})`
+          'background-image': `url(${img(item.img)})`
         }"
         @click="eventNow = index"
       />

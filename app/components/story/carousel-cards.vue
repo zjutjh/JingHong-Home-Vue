@@ -9,6 +9,8 @@ interface Props {
   type: string;
 }
 const props = defineProps<Props>();
+const img = useImage();
+const arrowStyle = { "--arrow": `url(${img("ui/rightArrow_red.svg")})` };
 const carouselClass = reactive(["left", "center", "right"]);
 let touchStartPosition = 0;
 let touchEndPosition = 0;
@@ -50,6 +52,7 @@ onMounted(() => {
   <div
     class="carousel"
     :class="type"
+    :style="arrowStyle"
     @touchstart="touchStart($event)"
     @touchmove="touchMove($event)"
     @touchend="touchEnd()"
@@ -60,7 +63,7 @@ onMounted(() => {
         <div
           class="img"
           :style="{
-            backgroundImage: `url(${useRuntimeConfig().public.cubeBaseURL}${item.img})`
+            backgroundImage: `url(${img(item.img)})`
           }"
         />
         <div class="introduction">{{ item.introduction }}</div>
@@ -224,7 +227,7 @@ onMounted(() => {
     position: absolute;
     top: 50%;
     cursor: pointer;
-    background: center/cover no-repeat url("#{$cubeBaseURL}ui/rightArrow_red.svg");
+    background: center/cover no-repeat var(--arrow);
     width: 50px;
     height: 50px;
 

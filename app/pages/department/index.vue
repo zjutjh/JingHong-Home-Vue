@@ -2,7 +2,7 @@
 definePageMeta({ pageNo: 3 });
 useSeoMeta({ title: "我们的部门" });
 const pageStore = usePageStore();
-const assetsBaseURL = useRuntimeConfig().public.cubeBaseURL;
+const img = useImage();
 </script>
 
 <template>
@@ -18,27 +18,19 @@ const assetsBaseURL = useRuntimeConfig().public.cubeBaseURL;
     </JhCard>
     <div class="base" :class="pageStore.pageSize">
       <div class="item" @click="navigateTo('/department/ganshi')">
-        <div class="img" :style="{ backgroundImage: `url(${assetsBaseURL}ui/ganshi.svg)` }" />
+        <div class="img" :style="{ backgroundImage: `url(${img('ui/ganshi.svg')})` }" />
         <JhButton type="small" class="text">干事培训中心</JhButton>
       </div>
       <div class="item" @click="navigateTo('/department/jishu')">
-        <div class="img" :style="{ backgroundImage: `url(${assetsBaseURL}ui/jishu.svg)` }" />
+        <div class="img" :style="{ backgroundImage: `url(${img('ui/jishu.svg')})` }" />
         <JhButton type="small" class="text">技术研发中心</JhButton>
       </div>
       <div class="item" @click="navigateTo('/department/sheji')">
-        <div
-          id="img3"
-          class="img"
-          :style="{ backgroundImage: `url(${assetsBaseURL}ui/sheji.svg)` }"
-        />
+        <div id="img3" class="img" :style="{ backgroundImage: `url(${img('ui/sheji.svg')})` }" />
         <JhButton type="small" class="text">设计服务中心</JhButton>
       </div>
       <div class="item" @click="navigateTo('/department/xinmeiti')">
-        <div
-          id="img4"
-          class="img"
-          :style="{ backgroundImage: `url(${assetsBaseURL}ui/xinmeiti.svg)` }"
-        />
+        <div id="img4" class="img" :style="{ backgroundImage: `url(${img('ui/xinmeiti.svg')})` }" />
         <JhButton type="small" class="text">新媒体中心</JhButton>
       </div>
     </div>

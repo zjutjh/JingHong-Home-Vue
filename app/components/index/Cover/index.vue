@@ -1,9 +1,19 @@
 <script lang="ts" setup>
 const pageStore = usePageStore();
+const img = useImage();
+const coverStyle = computed(() => ({
+  "--cover-image": `url(${img(
+    {
+      normal: "groupPhoto/2025.webp",
+      middle: "common/startPc.webp",
+      mini: "common/startMobile.webp"
+    }[pageStore.pageSize]
+  )})`
+}));
 </script>
 
 <template>
-  <div class="start" :class="pageStore.pageSize">
+  <div class="start" :class="pageStore.pageSize" :style="coverStyle">
     <div class="title" :class="pageStore.pageSize">精弘网络,取精用弘</div>
     <NuxtImg class="downArrow" src="ui/downArrow.svg" alt="" />
   </div>
@@ -18,24 +28,12 @@ const pageStore = usePageStore();
   height: 100vh;
   max-height: 100%;
 
-  &.normal {
-    background:
-      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-      url("#{$cubeBaseURL}groupPhoto/2025.webp") no-repeat center;
-    background-size: cover;
-  }
-
-  &.middle {
-    background:
-      linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-      url("#{$cubeBaseURL}common/startPc.webp") no-repeat center;
-    background-size: cover;
-  }
-
+  &.normal,
+  &.middle,
   &.mini {
     background:
       linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
-      url("#{$cubeBaseURL}common/startMobile.webp") no-repeat center;
+      var(--cover-image) no-repeat center;
     background-size: cover;
   }
 

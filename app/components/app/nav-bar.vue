@@ -7,6 +7,11 @@ const { lock: lockScroll, unlock: unlockScroll } = useScrollLock();
 const hide = ref(false);
 const mobileColumnMenuDisplay = ref(false);
 const previousScrollPosition = ref(0);
+const img = useImage();
+const listButtonStyle = {
+  "--icon-close": `url(${img("ui/close.svg")})`,
+  "--icon-list": `url(${img("ui/list.svg")})`
+};
 
 // MARK: 滚动相关参数
 const pageTopBufferSize = 300;
@@ -92,6 +97,7 @@ const menuColumns = [
       <div
         class="listButton"
         :class="mobileColumnMenuDisplay ? 'mobileColumnMenuDisplay' : 'mobileColumnMenuHidden'"
+        :style="listButtonStyle"
         @click="listBtnClicked"
       />
 
@@ -251,11 +257,11 @@ nav {
   height: 40px;
 
   &.mobileColumnMenuDisplay {
-    background: url("#{$cubeBaseURL}ui/close.svg") no-repeat center;
+    background: var(--icon-close) no-repeat center;
   }
 
   &.mobileColumnMenuHidden {
-    background: url("#{$cubeBaseURL}ui/list.svg") no-repeat center;
+    background: var(--icon-list) no-repeat center;
   }
 }
 

@@ -3,6 +3,7 @@ import { useElementBounding } from "@vueuse/core";
 
 import { historyEvents } from "~~/constants/index";
 
+const img = useImage();
 const angle = `${(Math.atan(0.5) * 180) / Math.PI}deg`;
 const angle2 = `${(-Math.atan(0.5) * 180) / Math.PI}deg`;
 const scale = 1 / Math.cos(Math.atan(0.5));
@@ -40,7 +41,7 @@ const hasMeasured = computed(
                 : 'history-img-hide'
             ]"
             :style="{
-              'background-image': `url(${useRuntimeConfig().public.cubeBaseURL}${item.img})`
+              'background-image': `url(${img(item.img)})`
             }"
           >
             <div class="history-content">
