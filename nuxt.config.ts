@@ -26,7 +26,6 @@ export default defineNuxtConfig({
 
   runtimeConfig: {
     public: {
-      cubeBaseURL,
       lastUpdateYear: new Date().getFullYear(),
       contact: {
         email: "jhwl2002@zjut.edu.cn",
