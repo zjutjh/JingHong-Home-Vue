@@ -49,20 +49,6 @@ html {
   background-color: var(--bg-color);
 }
 
-@font-face {
-  src:
-    local("Alibaba Sans"),
-    url("#{$cubeBaseURL}fonts/AlibabaSans-Regular.woff2") format("woff2");
-  font-family: "AliSans-EN";
-}
-
-@font-face {
-  src:
-    local("A19"),
-    url("#{$cubeBaseURL}fonts/subset-ZoomlaYasong.woff2") format("woff2");
-  font-family: "ZLY-song";
-}
-
 * {
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;

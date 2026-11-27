@@ -5,8 +5,25 @@ const cubeBaseURL = process.env.CUBE_BASE_URL || "https://img.phlin.cn/files/hom
 export default defineNuxtConfig({
   compatibilityDate: "2026-01-01",
   devtools: { enabled: true },
-  modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/seo", "@nuxt/eslint"],
+  modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/seo", "@nuxt/eslint", "@nuxt/fonts"],
   eslint: { config: { standalone: false } },
+  fonts: {
+    families: [
+      {
+        name: "AliSans-EN",
+        src: [{ url: `${cubeBaseURL}fonts/AlibabaSans-Regular.woff2`, format: "woff2" }],
+        weights: ["400"],
+        preload: true
+      },
+      {
+        name: "ZLY-song",
+        src: [{ url: `${cubeBaseURL}fonts/subset-ZoomlaYasong.woff2`, format: "woff2" }],
+        weights: ["400"],
+        preload: true,
+        glyphs: ["精弘网络，取用首页我们的故事产品部门活动加入"]
+      }
+    ]
+  },
   routeRules: { "/": { prerender: true } },
   css: ["assets/css/main.scss"],
   sitemap: { zeroRuntime: true },
@@ -41,13 +58,6 @@ export default defineNuxtConfig({
   vite: {
     optimizeDeps: {
       include: ["@vueuse/core"]
-    },
-    css: {
-      preprocessorOptions: {
-        scss: {
-          additionalData: `$cubeBaseURL: "${cubeBaseURL}";`
-        }
-      }
     }
   },
 
@@ -94,25 +104,6 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/png", href: "/favicon.png" },
         { rel: "apple-touch-icon", href: "/favicon.png" },
         { rel: "shortcut icon", href: "/favicon.png" },
-        {
-          rel: "preconnect",
-          href: `//${new URL(cubeBaseURL).hostname}`,
-          crossorigin: "anonymous"
-        },
-        {
-          rel: "preload",
-          href: `${cubeBaseURL}fonts/AlibabaSans-Regular.woff2`,
-          as: "font",
-          type: "font/woff2",
-          crossorigin: "anonymous"
-        },
-        {
-          rel: "preload",
-          href: `${cubeBaseURL}fonts/subset-ZoomlaYasong.woff2`,
-          as: "font",
-          type: "font/woff2",
-          crossorigin: "anonymous"
-        },
         { rel: "dns-prefetch", href: "//open.weixin.qq.com" },
         { rel: "dns-prefetch", href: "//open-api.cli.im" }
       ]

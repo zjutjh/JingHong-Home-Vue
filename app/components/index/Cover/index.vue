@@ -14,7 +14,7 @@ const coverStyle = computed(() => ({
 
 <template>
   <div class="start" :class="pageStore.pageSize" :style="coverStyle">
-    <div class="title" :class="pageStore.pageSize">精弘网络,取精用弘</div>
+    <div class="title" :class="pageStore.pageSize">精弘网络，取精用弘</div>
     <NuxtImg class="downArrow" src="ui/downArrow.svg" alt="" />
   </div>
 </template>
