@@ -3,7 +3,7 @@
 // 当前数据：2026 年
 export const recruitmentInfo = {
   year: 2026,
-  registrationUrl: "https://qa.phlin.cn/View?id=U2FsdGVkX18is8X2AWl+vYpOrPAQ6r1P+bkD8ECPB34=",
+  registrationUrl: "",
 
   offline: {
     zhaohuiDate: "2026 年 9 月 3 至 4 日 18:30 前",
