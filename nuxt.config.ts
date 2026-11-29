@@ -4,7 +4,10 @@ const cubeBaseURL = process.env.CUBE_BASE_URL || "https://img.phlin.cn/files/hom
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-01-01",
-  devtools: { enabled: true },
+  devtools: {
+    enabled: true,
+    timeline: { enabled: true }
+  },
   modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/seo", "@nuxt/eslint", "@nuxt/fonts"],
   eslint: { config: { standalone: false } },
   fonts: {
@@ -62,16 +65,16 @@ export default defineNuxtConfig({
   },
 
   image: {
-    domains: [new URL(cubeBaseURL).hostname, "open.weixin.qq.com", "open-api.cli.im"],
+    domains: [new URL(cubeBaseURL).hostname, "open.weixin.qq.com"],
     alias: { "/": cubeBaseURL },
     providers: {
       wechatOpen: {
         name: "wechatOpen",
         provider: "~/providers/wechat-open"
       },
-      cliQR: {
-        name: "cliQR",
-        provider: "~/providers/cli-qr"
+      uqr: {
+        name: "uqr",
+        provider: "~/providers/uqr"
       }
     }
   },
@@ -88,7 +91,6 @@ export default defineNuxtConfig({
   app: {
     head: {
       meta: [
-        { charset: "utf-8" },
         {
           name: "viewport",
           content: "width=device-width, initial-scale=1, viewport-fit=cover"
@@ -104,8 +106,7 @@ export default defineNuxtConfig({
         { rel: "icon", type: "image/png", href: "/favicon.png" },
         { rel: "apple-touch-icon", href: "/favicon.png" },
         { rel: "shortcut icon", href: "/favicon.png" },
-        { rel: "dns-prefetch", href: "//open.weixin.qq.com" },
-        { rel: "dns-prefetch", href: "//open-api.cli.im" }
+        { rel: "dns-prefetch", href: "//open.weixin.qq.com" }
       ]
     }
   },

@@ -82,7 +82,7 @@ onUnmounted(() => {
           </div>
           <a href="https://space.bilibili.com/485566103">
             <NuxtImg
-              provider="cliQR"
+              provider="uqr"
               src="https://space.bilibili.com/485566103"
               style="max-width: 100%; height: auto"
               alt="哔哩哔哩 二维码"
