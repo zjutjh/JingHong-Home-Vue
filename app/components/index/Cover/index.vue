@@ -3,7 +3,7 @@ const pageSize = usePageSize();
 const coverSrc = computed(
   () =>
     ({
-      normal: "groupPhoto/2025.webp",
+      normal: "groupPhoto/2026.webp",
       middle: "common/startPc.webp",
       mini: "common/startMobile.webp"
     })[pageSize.value]
