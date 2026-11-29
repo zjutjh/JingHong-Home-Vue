@@ -4,7 +4,7 @@ import { productsContent } from "~~/constants/product";
 definePageMeta({ pageNo: 2 });
 useSeoMeta({ title: "我们的产品" });
 
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 const { lock: lockScroll, unlock: unlockScroll } = useScrollLock();
 type DetailPart = "wejh" | "wechat" | "visual" | "email";
 const currentDetail = ref<DetailPart | null>(null);
@@ -20,7 +20,7 @@ function setDetail(part: DetailPart | null) {
 }
 
 watch(
-  () => pageStore.value.pageSize,
+  () => pageSize.value,
   (newSize) => {
     if (newSize === PageSize.normal) {
       setDetail(null);
@@ -35,9 +35,9 @@ onUnmounted(() => {
 
 <template>
   <div>
-    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的产品 </JhLabel>
+    <JhLabel v-if="pageSize !== PageSize.normal" type="title"> 我们的产品 </JhLabel>
     <!-- MARK: 宽屏 -->
-    <div v-if="pageStore.pageSize === PageSize.normal" class="base normal">
+    <div v-if="pageSize === PageSize.normal" class="base normal">
       <JhCard type="large" :title="productsContent.wechat.title">
         <div class="wechat">
           <div class="introduction">
@@ -108,7 +108,7 @@ onUnmounted(() => {
     <!-- MARK: 窄屏 -->
     <div v-else>
       <JhCard type="large">
-        <div class="base" :class="pageStore.pageSize">
+        <div class="base" :class="pageSize">
           <div class="product-item" @click="setDetail('wejh')">
             <NuxtImg :src="productsContent.wejh.icon" alt="" />
             <JhButton type="middle"> 微信小程序 </JhButton>

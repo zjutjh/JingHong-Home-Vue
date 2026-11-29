@@ -3,17 +3,17 @@ import { acmCompetitionInfo } from "~~/constants/activity";
 
 definePageMeta({ pageNo: 4 });
 useSeoMeta({ title: "我们的活动" });
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 </script>
 
 <template>
   <div>
-    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的活动 </JhLabel>
+    <JhLabel v-if="pageSize !== PageSize.normal" type="title"> 我们的活动 </JhLabel>
     <JhCard title="ACM新生赛" type="large">
-      <div class="base" :class="pageStore.pageSize">
+      <div class="base" :class="pageSize">
         <NuxtImg class="poster" :src="acmCompetitionInfo.posterImage" alt="海报" />
-        <div class="detail-base" :class="pageStore.pageSize">
-          <div class="introduce" :class="pageStore.pageSize">
+        <div class="detail-base" :class="pageSize">
+          <div class="introduce" :class="pageSize">
             <JhButton type="middle" :href="acmCompetitionInfo.registrationUrl" target="_blank">
               立即报名
             </JhButton>
@@ -28,7 +28,7 @@ const pageStore = usePageStore();
             <div class="content">{{ acmCompetitionInfo.competitionGroup }}</div>
           </div>
           <div class="qr">
-            <div class="qr-base" :class="pageStore.pageSize">
+            <div class="qr-base" :class="pageSize">
               <div class="qr-code">
                 <NuxtImg :src="acmCompetitionInfo.groupQrCode" alt="竞赛群二维码" />
               </div>

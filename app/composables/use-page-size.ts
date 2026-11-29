@@ -2,7 +2,7 @@
  * 响应式页面尺寸
  *
  * 全局共享的响应式断点标识。由 `app/app.vue` 监听窗口宽度写入
- * `usePageStore().pageSize`，组件再据此适配布局或样式。
+ * `usePageSize()`，组件再据此适配布局或样式。
  *
  * | 取值            | 触发条件                  | 含义         |
  * | --------------- | ------------------------- | ------------ |
@@ -10,7 +10,7 @@
  * | `PageSize.middle` | `768 <= width < 1024`     | 平板 / 中屏  |
  * | `PageSize.mini`   | `width < 768`             | 手机窄屏     |
  *
- * 该值同时作为 CSS 类名使用（如 `:class="pageStore.pageSize"`），
+ * 该值同时作为 CSS 类名使用（如 `:class="pageSize"`），
  * 因此字符串值与样式选择器（`.normal` / `.middle` / `.mini`）一一对应，
  * 不可随意更改。
  *
@@ -22,5 +22,4 @@ export enum PageSize {
   mini = "mini"
 }
 
-export const usePageStore = () =>
-  useState("pageSize", (): { pageSize: PageSize } => ({ pageSize: PageSize.normal }));
+export const usePageSize = () => useState<PageSize>("pageSize", () => PageSize.normal);

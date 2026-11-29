@@ -78,9 +78,9 @@ pnpm dev
 
 ## 📐 响应式页面尺寸
 
-项目通过 `usePageStore().pageSize` 全局追踪当前响应式断点。`app/app.vue` 监听窗口宽度并写入该值，各组件再据此切换布局或样式。
+项目通过 `usePageSize()` 全局追踪当前响应式断点。`app/app.vue` 监听窗口宽度并写入该值，各组件再据此切换布局或样式。
 
-类型与常量定义在 `app/composables/pages.ts`：
+类型与常量定义在 `app/composables/use-page-size.ts`：
 
 | 常量              | 字符串值   | 触发条件              | 含义        |
 | ----------------- | ---------- | --------------------- | ----------- |
@@ -92,12 +92,15 @@ pnpm dev
 
 ```ts
 // 逻辑判断
-if (pageStore.pageSize === PageSize.normal) {
+const pageSize = usePageSize();
+
+// 逻辑判断
+if (pageSize.value === PageSize.normal) {
   /* ... */
 }
 
-// 模板中作为 CSS 类名直接绑定（与上述字符串值一一对应）
-// <div :class="pageStore.pageSize" />
+// 模板中作为 CSS 类名直接绑定（与上述字符串值一一对应，ref 自动解包）
+// <div :class="pageSize" />
 ```
 
 > ⚠️ 该值同时作为 CSS 类名使用（`.normal` / `.middle` / `.mini`），因此字符串值不可随意更改。代码中请通过 `PageSize.normal` 等命名常量访问，避免散落字符串字面量。

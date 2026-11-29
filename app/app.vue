@@ -1,18 +1,18 @@
 <script setup lang="ts">
 import { useWindowSize } from "@vueuse/core";
 
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 const { width } = useWindowSize();
 
-// 响应式断点：监听窗口宽度，写入全局 pageStore.pageSize。
-// 取值与触发条件见 app/composables/pages.ts（PageSize 常量注释）。
+// 响应式断点：监听窗口宽度，写入全局 pageSize。
+// 取值与触发条件见 app/composables/use-page-size.ts（PageSize 常量注释）。
 // 该值会作为 CSS 类名被各组件直接引用，因此字符串不可更改。
 watch(
   width,
   (w) => {
-    if (w >= 1024) pageStore.value.pageSize = PageSize.normal;
-    else if (w >= 768) pageStore.value.pageSize = PageSize.middle;
-    else pageStore.value.pageSize = PageSize.mini;
+    if (w >= 1024) pageSize.value = PageSize.normal;
+    else if (w >= 768) pageSize.value = PageSize.middle;
+    else pageSize.value = PageSize.mini;
   },
   { immediate: true }
 );

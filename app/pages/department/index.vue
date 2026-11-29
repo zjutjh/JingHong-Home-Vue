@@ -1,17 +1,17 @@
 <script lang="ts" setup>
 definePageMeta({ pageNo: 3 });
 useSeoMeta({ title: "我们的部门" });
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 const img = useImage();
 </script>
 
 <template>
   <div>
-    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的部门 </JhLabel>
+    <JhLabel v-if="pageSize !== PageSize.normal" type="title"> 我们的部门 </JhLabel>
     <JhCard title="部门结构" type="large">
       <NuxtImg src="common/structPc.webp" style="width: 100%" alt="部门结构图" />
     </JhCard>
-    <div class="base" :class="pageStore.pageSize">
+    <div class="base" :class="pageSize">
       <div class="item" @click="navigateTo('/department/ganshi')">
         <div class="img" :style="{ backgroundImage: `url(${img('ui/ganshi.svg')})` }" />
         <JhButton type="small" class="text">干事培训中心</JhButton>

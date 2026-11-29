@@ -11,27 +11,27 @@ import {
 
 definePageMeta({ pageNo: 1 });
 useSeoMeta({ title: "我们的故事" });
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 </script>
 
 <template>
   <div>
-    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的故事 </JhLabel>
+    <JhLabel v-if="pageSize !== PageSize.normal" type="title"> 我们的故事 </JhLabel>
     <JhCard type="large" title="我们的使命">
-      <div class="shiming-base" :class="pageStore.pageSize">
+      <div class="shiming-base" :class="pageSize">
         <NuxtImg
-          v-if="pageStore.pageSize === PageSize.normal"
+          v-if="pageSize === PageSize.normal"
           class="shiming-img"
           src="temp/shiming.webp"
           alt=""
         />
-        <div v-else class="shiming-imgs" :class="pageStore.pageSize">
+        <div v-else class="shiming-imgs" :class="pageSize">
           <NuxtImg class="shiming-imgs-img" src="temp/shiming1.webp" alt="" />
           <NuxtImg class="shiming-imgs-img" src="temp/shiming2.webp" alt="" />
           <NuxtImg class="shiming-imgs-img" src="temp/shiming3.webp" alt="" />
           <NuxtImg class="shiming-imgs-img" src="temp/shiming4.webp" alt="" />
         </div>
-        <div class="shiming" :class="pageStore.pageSize">
+        <div class="shiming" :class="pageSize">
           <h3>{{ missionContent.title }}</h3>
           <pre style="white-space: pre-wrap; font-family: inherit">{{
             missionContent.description
@@ -41,21 +41,21 @@ const pageStore = usePageStore();
     </JhCard>
     <JhCard type="large" title="精弘毅行">
       <CarouselPictures :imgs="yixingImages" />
-      <div class="yixing-content" :class="pageStore.pageSize">
+      <div class="yixing-content" :class="pageSize">
         {{ yixingContent[0] }}
       </div>
-      <div class="yixing-content" :class="pageStore.pageSize">
+      <div class="yixing-content" :class="pageSize">
         {{ yixingContent[1] }}
       </div>
     </JhCard>
     <JhCard type="large" title="网络育人">
       <CarouselPictures :imgs="yurenImages" />
-      <div class="yixing-content" :class="pageStore.pageSize">
+      <div class="yixing-content" :class="pageSize">
         {{ yurenContent }}
       </div>
     </JhCard>
     <JhCard type="large" title="生活社交">
-      <div class="shenghuo" :class="pageStore.pageSize">
+      <div class="shenghuo" :class="pageSize">
         <NuxtImg id="img1" src="groupPhoto/shenghuo0.webp" alt="生活社交照片 1" />
         <div class="content">
           {{ socialLifeContent[0] }}
@@ -77,7 +77,7 @@ const pageStore = usePageStore();
 
     <div class="jiyu">
       <JhLabel type="title">前辈寄语</JhLabel>
-      <CarouselCards :card="persons" :type="pageStore.pageSize" />
+      <CarouselCards :card="persons" :type="pageSize" />
     </div>
 
     <NextPage @click="navigateTo('/product')"> 我们的产品 </NextPage>

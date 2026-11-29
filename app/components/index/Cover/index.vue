@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 const img = useImage();
 const coverStyle = computed(() => ({
   "--cover-image": `url(${img(
@@ -7,14 +7,14 @@ const coverStyle = computed(() => ({
       normal: "groupPhoto/2025.webp",
       middle: "common/startPc.webp",
       mini: "common/startMobile.webp"
-    }[pageStore.value.pageSize]
+    }[pageSize.value]
   )})`
 }));
 </script>
 
 <template>
-  <div class="start" :class="pageStore.pageSize" :style="coverStyle">
-    <div class="title" :class="pageStore.pageSize">精弘网络，取精用弘</div>
+  <div class="start" :class="pageSize" :style="coverStyle">
+    <div class="title" :class="pageSize">精弘网络，取精用弘</div>
     <NuxtImg class="downArrow" src="ui/downArrow.svg" alt="" />
   </div>
 </template>

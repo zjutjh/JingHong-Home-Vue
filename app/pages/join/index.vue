@@ -3,12 +3,12 @@ import { posterImage, qrImage, recruitmentInfo } from "~~/constants/recruitment"
 
 definePageMeta({ pageNo: 5 });
 useSeoMeta({ title: "加入我们" });
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 </script>
 
 <template>
   <JhCard title="加入我们" type="large">
-    <div class="base" :class="pageStore.pageSize">
+    <div class="base" :class="pageSize">
       <div>
         <NuxtImg
           v-for="value in posterImage"
@@ -18,8 +18,8 @@ const pageStore = usePageStore();
           alt="招新海报"
         />
       </div>
-      <div class="detail-base" :class="pageStore.pageSize">
-        <div class="introduce" :class="pageStore.pageSize">
+      <div class="detail-base" :class="pageSize">
+        <div class="introduce" :class="pageSize">
           <JhButton type="middle" :href="recruitmentInfo.registrationUrl"> 点我报名 </JhButton>
           <br />
           <NuxtImg :src="qrImage" alt="报名二维码" class="qa-qr" />

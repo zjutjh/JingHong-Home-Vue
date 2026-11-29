@@ -2,7 +2,7 @@
 import { useScroll, watchThrottled } from "@vueuse/core";
 
 const route = useRoute();
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 const { lock: lockScroll, unlock: unlockScroll } = useScrollLock();
 const hide = ref(false);
 const mobileColumnMenuDisplay = ref(false);
@@ -28,7 +28,7 @@ watch(
 );
 
 watch(
-  () => pageStore.value.pageSize,
+  () => pageSize.value,
   (newSize) => {
     if (mobileColumnMenuDisplay.value && newSize === PageSize.normal) listBtnClicked();
   }
@@ -73,17 +73,17 @@ const menuColumns = [
   <nav
     role="navigation"
     :class="[
-      pageStore.pageSize,
+      pageSize,
       !mobileColumnMenuDisplay && isAtTop && route.meta.pageNo === 0 ? 'atCover' : 'notAtCover',
       !mobileColumnMenuDisplay && !isAtTop && hide ? 'hide' : ''
     ]"
     @touchmove.prevent
   >
-    <NuxtLink to="/" class="logo" :class="pageStore.pageSize">
+    <NuxtLink to="/" class="logo" :class="pageSize">
       <NuxtImg src="common/logo.webp" alt="Logo" style="width: 100%; object-fit: contain" />
     </NuxtLink>
 
-    <template v-if="pageStore.pageSize === PageSize.normal">
+    <template v-if="pageSize === PageSize.normal">
       <div
         v-for="(l, index) in menuColumns"
         :key="l.link"
@@ -104,7 +104,7 @@ const menuColumns = [
       <!-- MARK: 移动设备下拉菜单 -->
       <Teleport to="#__nuxt">
         <Transition name="slide">
-          <div v-show="mobileColumnMenuDisplay" class="list" :class="pageStore.pageSize">
+          <div v-show="mobileColumnMenuDisplay" class="list" :class="pageSize">
             <div
               v-for="(l, index) in menuColumns"
               :key="l.link"

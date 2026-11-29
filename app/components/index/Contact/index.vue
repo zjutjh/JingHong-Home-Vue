@@ -1,7 +1,7 @@
 <template>
-  <div class="contact-base" :class="pageStore.pageSize">
+  <div class="contact-base" :class="pageSize">
     <JhCard type="small">
-      <div class="contact-us" :class="pageStore.pageSize">
+      <div class="contact-us" :class="pageSize">
         <div class="text">
           <h2>联系我们 | 关注我们</h2>
           <a href="mailto:jhwl2002@zjut.edu.cn">jhwl2002@zjut.edu.cn</a>
@@ -27,7 +27,7 @@
 
     <NuxtImg
       class="jh-logo"
-      :class="pageStore.pageSize"
+      :class="pageSize"
       src="common/logo_red.webp"
       border="5"
       alt="精弘网络"
@@ -38,7 +38,7 @@
       <JhButton type="middle" @click="() => navigateTo('/join')">加入我们 </JhButton>
     </JhCard>
 
-    <JhCard type="small" class="loading" :class="pageStore.pageSize">
+    <JhCard type="small" class="loading" :class="pageSize">
       <div class="loading-year">
         {{ useRuntimeConfig().public.lastUpdateYear }}
       </div>
@@ -51,7 +51,7 @@
 </template>
 
 <script setup lang="ts">
-const pageStore = usePageStore();
+const pageSize = usePageSize();
 const loadingWidth = ref(0);
 const isHovering = ref(false);
 function onMouseOver() {
