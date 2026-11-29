@@ -14,13 +14,13 @@ export default defineNuxtConfig({
     families: [
       {
         name: "AliSans-EN",
-        src: [{ url: `${cubeBaseURL}fonts/AlibabaSans-Regular.woff2`, format: "woff2" }],
+        src: [{ url: `${cubeBaseURL}fonts/AlibabaSans-EN.woff2` }],
         weights: ["400"],
         preload: true
       },
       {
         name: "ZLY-song",
-        src: [{ url: `${cubeBaseURL}fonts/subset-ZoomlaYasong.woff2`, format: "woff2" }],
+        src: [{ url: `${cubeBaseURL}fonts/ZoomlaYasong.woff2` }],
         weights: ["400"],
         preload: true,
         glyphs: ["精弘网络，取用首页我们的故事产品部门活动加入"]
