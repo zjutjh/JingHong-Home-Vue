@@ -16,6 +16,7 @@ const coverSrc = computed(
       class="cover"
       :src="coverSrc"
       sizes="sm:100vw 2xl:100vw"
+      preload
       fetchpriority="high"
       alt="精弘网络"
     />

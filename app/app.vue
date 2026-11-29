@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { useWindowSize } from "@vueuse/core";
 
+useSeoMeta({ twitterCard: "summary_large_image" });
+
 const pageSize = usePageSize();
 const { width } = useWindowSize();
 
