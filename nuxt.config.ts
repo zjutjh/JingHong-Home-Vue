@@ -1,6 +1,7 @@
 import { defineNuxtConfig } from "nuxt/config";
 
-const cubeBaseURL = process.env.CUBE_BASE_URL || "https://img.phlin.cn/files/homepage/";
+const cubeBaseURL = process.env.CUBE_BASE_URL;
+if (!cubeBaseURL) throw new Error("Missing env: CUBE_BASE_URL");
 
 export default defineNuxtConfig({
   compatibilityDate: "2026-01-01",
@@ -111,6 +112,7 @@ export default defineNuxtConfig({
       ]
     }
   },
+
   typescript: {
     // customize tsconfig.app.json
     tsConfig: {
