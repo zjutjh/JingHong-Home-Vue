@@ -60,12 +60,7 @@ onMounted(() => {
     <div class="left btn" :class="type" @click="toPrevious" />
     <ul :class="type">
       <li v-for="(item, index) in props.card" :key="index" :class="[carouselClass[index], type]">
-        <div
-          class="img"
-          :style="{
-            backgroundImage: `url(${img(item.img)})`
-          }"
-        />
+        <NuxtImg class="img" :src="item.img" :alt="item.introduction" loading="lazy" />
         <div class="introduction">{{ item.introduction }}</div>
         <div class="content">
           <div>{{ item.content }}</div>
@@ -133,9 +128,9 @@ onMounted(() => {
 
       .img {
         flex-shrink: 0;
-        background: center/cover no-repeat;
         width: 100%;
         height: 30%;
+        object-fit: cover;
 
         @media (hover: hover) {
           transition: transform 0.3s ease;

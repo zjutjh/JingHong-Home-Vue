@@ -31,7 +31,7 @@ const currentEvent = computed(() => historyEvents[eventNow.value] as HistoryEven
         class="item"
         :class="{ select: eventNow == index }"
         :style="{
-          'background-image': `url(${img(item.img)})`
+          'background-image': `url(${img(item.img, { width: 200 })})`
         }"
         @click="eventNow = index"
       />
