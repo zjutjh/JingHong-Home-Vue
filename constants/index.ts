@@ -63,7 +63,7 @@ export const historyEvents = [
     id: 6,
     img: "common/wlaqxcy_xysz.webp",
     time: "2015年12月",
-    content: "承办浙江工业大学首届\n“网络安全宣传月”活动",
+    content: "承办浙江工业大学\n首届“网络安全宣传月”\n活动",
     name: "网络安全宣传"
   },
   {

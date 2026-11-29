@@ -36,6 +36,9 @@ onErrorCaptured((error) => {
 
 <template>
   <NuxtRouteAnnouncer />
+  <NuxtLoadingIndicator
+    color="linear-gradient(to right, #ffb6c1 0%, #ffffff 50%, #ffb6c1 100%)"
+  />
   <NavBar />
   <NuxtLayout>
     <NuxtPage />

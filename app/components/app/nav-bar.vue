@@ -190,7 +190,7 @@ nav {
   color: white;
 
   &.normal {
-    grid-template-columns: 30% repeat(v-bind("menuColumns.length"), 1fr);
+    grid-template-columns: 30% repeat(v-bind("menuColumns.length"), 1fr) 2%;
     height: 90px;
   }
 
