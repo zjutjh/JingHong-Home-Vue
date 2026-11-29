@@ -7,7 +7,7 @@ const coverStyle = computed(() => ({
       normal: "groupPhoto/2025.webp",
       middle: "common/startPc.webp",
       mini: "common/startMobile.webp"
-    }[pageStore.pageSize]
+    }[pageStore.value.pageSize]
   )})`
 }));
 </script>

@@ -22,6 +22,5 @@ export enum PageSize {
   mini = "mini"
 }
 
-export const usePageStore = defineStore("page", {
-  state: (): { pageSize: PageSize } => ({ pageSize: PageSize.normal })
-});
+export const usePageStore = () =>
+  useState("pageSize", (): { pageSize: PageSize } => ({ pageSize: PageSize.normal }));

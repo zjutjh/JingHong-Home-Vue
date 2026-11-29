@@ -2,6 +2,7 @@
 import { indexStoryContent } from "~~/constants/index";
 
 definePageMeta({ pageNo: 0 });
+const pageStore = usePageStore();
 const img = useImage();
 const ogImageHref = `${useSiteConfig().url}${img("groupPhoto/2025.webp")}`;
 useSeoMeta({
@@ -16,7 +17,7 @@ defineArticle({ image: ogImageHref });
   <div>
     <Cover />
     <Introduce />
-    <History v-if="usePageStore().pageSize === PageSize.normal" />
+    <History v-if="pageStore.pageSize === PageSize.normal" />
     <template v-else>
       <Timeline />
       <JhCard title="我们的故事" type="large">

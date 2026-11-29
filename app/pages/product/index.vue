@@ -20,7 +20,7 @@ function setDetail(part: DetailPart | null) {
 }
 
 watch(
-  () => pageStore.pageSize,
+  () => pageStore.value.pageSize,
   (newSize) => {
     if (newSize === PageSize.normal) {
       setDetail(null);
@@ -35,12 +35,7 @@ onUnmounted(() => {
 
 <template>
   <div>
-    <JhLabel
-      v-if="pageStore.pageSize === PageSize.mini || pageStore.pageSize === PageSize.middle"
-      type="title"
-    >
-      我们的产品
-    </JhLabel>
+    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的产品 </JhLabel>
     <!-- MARK: 宽屏 -->
     <div v-if="pageStore.pageSize === PageSize.normal" class="base normal">
       <JhCard type="large" :title="productsContent.wechat.title">

@@ -8,7 +8,7 @@ export default defineNuxtConfig({
     enabled: true,
     timeline: { enabled: true }
   },
-  modules: ["@pinia/nuxt", "@nuxt/image", "@nuxtjs/seo", "@nuxt/eslint", "@nuxt/fonts"],
+  modules: ["@nuxt/image", "@nuxtjs/seo", "@nuxt/eslint", "@nuxt/fonts"],
   eslint: { config: { standalone: false } },
   fonts: {
     families: [

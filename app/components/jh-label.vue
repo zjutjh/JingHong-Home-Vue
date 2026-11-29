@@ -1,9 +1,10 @@
 <script setup lang="ts">
 const props = defineProps<{ type: "title" | "big" | "small" | "nano" }>();
+const pageStore = usePageStore();
 </script>
 
 <template>
-  <div :class="[props.type, usePageStore().pageSize]">
+  <div :class="[props.type, pageStore.pageSize]">
     <div class="h">
       <slot />
     </div>

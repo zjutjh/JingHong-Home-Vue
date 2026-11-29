@@ -16,12 +16,7 @@ const pageStore = usePageStore();
 
 <template>
   <div>
-    <JhLabel
-      v-if="pageStore.pageSize === PageSize.mini || pageStore.pageSize === PageSize.middle"
-      type="title"
-    >
-      我们的故事
-    </JhLabel>
+    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的故事 </JhLabel>
     <JhCard type="large" title="我们的使命">
       <div class="shiming-base" :class="pageStore.pageSize">
         <NuxtImg

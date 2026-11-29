@@ -7,12 +7,7 @@ const img = useImage();
 
 <template>
   <div>
-    <JhLabel
-      v-if="pageStore.pageSize === PageSize.mini || pageStore.pageSize === PageSize.middle"
-      type="title"
-    >
-      我们的部门
-    </JhLabel>
+    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的部门 </JhLabel>
     <JhCard title="部门结构" type="large">
       <NuxtImg src="common/structPc.webp" style="width: 100%" alt="部门结构图" />
     </JhCard>

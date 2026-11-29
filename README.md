@@ -22,7 +22,7 @@
 
 - **框架**: Nuxt 4 + Vue 3
 - **语言**: TypeScript
-- **状态管理**: Pinia
+- **状态管理**: Nuxt `useState`
 - **样式**: Sass
 
 ## 📁 项目结构
@@ -37,7 +37,7 @@ jh-homepage/
 │   ├── components/               # 组件库
 │   ├── layouts/                  # 页面布局
 │   ├── pages/                    # 页面路由
-│   ├── stores/                   # Pinia 状态管理
+│   ├── composables/              # 组合式函数与全局状态
 │   ├── plugins/                  # Nuxt 插件
 │   └── providers/                # 服务提供者
 ├── constants/                    # 全局配置常量
@@ -80,7 +80,7 @@ pnpm dev
 
 项目通过 `usePageStore().pageSize` 全局追踪当前响应式断点。`app/app.vue` 监听窗口宽度并写入该值，各组件再据此切换布局或样式。
 
-类型与常量定义在 `app/stores/pages.ts`：
+类型与常量定义在 `app/composables/pages.ts`：
 
 | 常量              | 字符串值   | 触发条件              | 含义        |
 | ----------------- | ---------- | --------------------- | ----------- |

@@ -28,7 +28,7 @@ watch(
 );
 
 watch(
-  () => pageStore.pageSize,
+  () => pageStore.value.pageSize,
   (newSize) => {
     if (mobileColumnMenuDisplay.value && newSize === PageSize.normal) listBtnClicked();
   }

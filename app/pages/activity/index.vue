@@ -8,12 +8,7 @@ const pageStore = usePageStore();
 
 <template>
   <div>
-    <JhLabel
-      v-if="pageStore.pageSize === PageSize.mini || pageStore.pageSize === PageSize.middle"
-      type="title"
-    >
-      我们的活动
-    </JhLabel>
+    <JhLabel v-if="pageStore.pageSize !== PageSize.normal" type="title"> 我们的活动 </JhLabel>
     <JhCard title="ACM新生赛" type="large">
       <div class="base" :class="pageStore.pageSize">
         <NuxtImg class="poster" :src="acmCompetitionInfo.posterImage" alt="海报" />

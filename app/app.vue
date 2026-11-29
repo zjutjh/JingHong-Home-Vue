@@ -5,29 +5,17 @@ const pageStore = usePageStore();
 const { width } = useWindowSize();
 
 // 响应式断点：监听窗口宽度，写入全局 pageStore.pageSize。
-// 取值与触发条件见 app/stores/pages.ts（PageSize 常量注释）。
+// 取值与触发条件见 app/composables/pages.ts（PageSize 常量注释）。
 // 该值会作为 CSS 类名被各组件直接引用，因此字符串不可更改。
-function handleResize() {
-  try {
-    if (width.value >= 1024) {
-      pageStore.pageSize = PageSize.normal;
-    } else if (width.value >= 768) {
-      pageStore.pageSize = PageSize.middle;
-    } else {
-      pageStore.pageSize = PageSize.mini;
-    }
-  } catch (error) {
-    console.error("[App] Error handling resize:", error);
-  }
-}
-
-onMounted(() => {
-  try {
-    watch(width, handleResize, { immediate: true });
-  } catch (error) {
-    console.error("[App] Error setting up resize watcher:", error);
-  }
-});
+watch(
+  width,
+  (w) => {
+    if (w >= 1024) pageStore.value.pageSize = PageSize.normal;
+    else if (w >= 768) pageStore.value.pageSize = PageSize.middle;
+    else pageStore.value.pageSize = PageSize.mini;
+  },
+  { immediate: true }
+);
 
 onErrorCaptured((error) => {
   console.error("[App] Captured component error:", error);
